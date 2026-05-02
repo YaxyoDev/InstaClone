@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Profilni tahrirlash — InstaClone{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <a href="{% url 'profile' %}" class="back-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </a>
+  <span class="page-title">Profilni tahrirlash</span>
+</div>
+
+<div class="card" style="padding:24px;">
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Current Avatar Preview -->
+    {% if request.user.avatar %}
+    <div style="text-align:center; margin-bottom:20px;">
+      <img src="{{ request.user.avatar.url }}" class="profile-avatar" alt="Avatar" style="margin:0 auto;">
+    </div>
+    {% endif %}
+
+    <div class="form-group">
+      <label class="form-label">Avatar</label>
+      {{ form.avatar }}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="id_username">Foydalanuvchi nomi</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="id_email">Email</label>
+      {{ form.email }}
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="id_bio">Bio</label>
+      {{ form.bio }}
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary">Saqlash</button>
+      <a href="{% url 'profile' %}" class="btn btn-secondary">Bekor qilish</a>
+    </div>
+
+  </form>
+</div>
+
+{% endblock %}

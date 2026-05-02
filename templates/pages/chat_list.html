@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat — InstaClone{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+  <span class="page-title">Xabarlar</span>
+  <a href="{% url 'search' %}" class="btn-icon" title="Yangi chat">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </a>
+</div>
+
+{% if conv_data %}
+  <div class="conv-list">
+    {% for item in conv_data %}
+    <a href="{% url 'chat_room' item.conv.id %}" class="conv-item">
+
+      <!-- Avatar -->
+      {% if item.other_user.avatar %}
+        <img src="{{ item.other_user.avatar.url }}" class="avatar conv-avatar" alt="{{ item.other_user.username }}">
+      {% else %}
+        <div class="avatar-placeholder conv-avatar">{{ item.other_user.username|first|upper }}</div>
+      {% endif %}
+
+      <!-- Info -->
+      <div class="conv-info">
+        <div class="conv-top">
+          <span class="conv-name">{{ item.other_user.username }}</span>
+          {% if item.last_message %}
+            <span class="conv-time">{{ item.last_message.timestamp|timesince|truncatewords:2 }}</span>
+          {% endif %}
+        </div>
+        <div class="conv-bottom">
+          <span class="conv-last">
+            {% if item.last_message %}
+              {% if item.last_message.sender == request.user %}Sen: {% endif %}
+              {{ item.last_message.content|truncatechars:35 }}
+            {% else %}
+              <span style="font-style:italic; opacity:0.5;">Xabar yo'q</span>
+            {% endif %}
+          </span>
+          {% if item.unread_count %}
+            <span class="unread-badge">{{ item.unread_count }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+    </a>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="empty-state" style="margin-top:60px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+    <p style="font-family:'Syne',sans-serif; font-weight:600; font-size:1rem; margin-bottom:6px; margin-top:12px;">
+      Hali xabarlar yo'q
+    </p>
+    <p style="margin-bottom:16px;">Biron foydalanuvchini qidirib, chat boshlang</p>
+    <a href="{% url 'search' %}" class="btn btn-primary btn-sm" style="display:inline-flex;">
+      Foydalanuvchi qidirish
+    </a>
+  </div>
+{% endif %}
+
+{% endblock %}

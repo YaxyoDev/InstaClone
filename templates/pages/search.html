@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Qidirish — InstaClone{% endblock %}
+
+{% block content %}
+
+<!-- Search Bar -->
+<form method="GET" action="{% url 'search' %}">
+  <div class="search-bar-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input
+      type="text"
+      name="q"
+      id="searchInput"
+      value="{{ query }}"
+      class="form-input"
+      placeholder="Foydalanuvchi qidirish..."
+      autocomplete="off"
+    >
+  </div>
+</form>
+
+<!-- Search Results -->
+{% if query %}
+  <div class="section-title" style="margin-bottom:14px;">
+    "{{ query }}" uchun natijalar
+    {% if results %}
+      <span style="color:var(--text2); font-weight:400; font-size:0.8rem;"> — {{ results|length }} ta</span>
+    {% endif %}
+  </div>
+
+  {% if results %}
+    {% for u in results %}
+    <div class="user-result-item">
+      <a href="{% url 'user_profile' u.username %}" style="display:flex; align-items:center; gap:14px; flex:1; text-decoration:none; color:inherit;">
+        {% if u.avatar %}
+          <img src="{{ u.avatar.url }}" class="avatar" alt="{{ u.username }}">
+        {% else %}
+          <div class="avatar-placeholder">{{ u.username|first|upper }}</div>
+        {% endif %}
+        <div class="user-result-info">
+          <div class="user-result-name">{{ u.username }}</div>
+          {% if u.bio %}
+            <div class="user-result-bio">{{ u.bio|truncatechars:50 }}</div>
+          {% endif %}
+        </div>
+      </a>
+
+      <!-- Chat tugmasi -->
+      <a href="{% url 'start_conversation' u.username %}" class="btn btn-primary btn-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Chat
+      </a>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state">
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p style="margin-top:8px;">Hech narsa topilmadi</p>
+    </div>
+  {% endif %}
+
+{% else %}
+  <!-- Search History -->
+  {% if history %}
+  <div>
+    <div class="search-history-header">
+      <span class="section-title">Qidiruv tarixi</span>
+      <form method="POST" action="{% url 'clear_search_history' %}" style="margin:0;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary btn-sm">Tozalash</button>
+      </form>
+    </div>
+    <div>
+      {% for item in history %}
+        <a href="{% url 'search' %}?q={{ item }}" class="history-chip">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          {{ item }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state" style="margin-top:40px;">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <p style="margin-top:8px;">Foydalanuvchilarni qidiring</p>
+  </div>
+  {% endif %}
+{% endif %}
+
+{% endblock %}

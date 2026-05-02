@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ profile_user.username }} — InstaClone{% endblock %}
+
+{% block content %}
+
+<!-- Profile Header -->
+<div class="profile-header">
+  <div class="profile-top">
+    {% if profile_user.avatar %}
+      <img src="{{ profile_user.avatar.url }}" class="profile-avatar" alt="{{ profile_user.username }}">
+    {% else %}
+      <div class="profile-avatar-lg">{{ profile_user.username|first|upper }}</div>
+    {% endif %}
+    <div>
+      <div class="profile-name">{{ profile_user.username }}</div>
+      {% if profile_user.bio %}
+        <div class="profile-bio">{{ profile_user.bio }}</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="profile-stats">
+    <div class="stat">
+      <div class="stat-value">{{ posts.count }}</div>
+      <div class="stat-label">Post</div>
+    </div>
+  </div>
+
+  {% if is_own_profile %}
+  <div class="btn-row" style="margin-top:16px; padding-top:16px; border-top:1px solid var(--border);">
+    <a href="{% url 'edit_profile' %}" class="btn btn-secondary btn-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      Profilni tahrirlash
+    </a>
+    <a href="{% url 'create_post' %}" class="btn btn-primary btn-sm">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Post qo'shish
+    </a>
+  </div>
+  {% endif %}
+</div>
+
+<!-- Posts Grid -->
+{% if posts %}
+  <div class="posts-grid">
+    {% for post in posts %}
+    <div class="grid-post">
+      {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+      {% else %}
+        <div style="background:var(--bg3); width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:var(--text2);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      {% endif %}
+      <div class="grid-post-overlay">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        {{ post.like_set.count }}
+        {% if is_own_profile %}
+          <a href="{% url 'delete_post' post.id %}" onclick="return confirm('Postni o\'chirmoqchimisiz?')" style="color:#ef4444; margin-left:8px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="empty-state">
+    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    <p style="margin-top:8px;">Hali post yo'q</p>
+    {% if is_own_profile %}
+      <a href="{% url 'create_post' %}" class="btn btn-primary btn-sm" style="margin-top:14px; display:inline-flex;">Birinchi postni qo'shish</a>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% endblock %}

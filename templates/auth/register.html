@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ro'yxatdan o'tish — InstaClone{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+
+    <div style="text-align:center; margin-bottom:24px;">
+      <span class="logo" style="font-size:2rem;">InstaClone</span>
+    </div>
+
+    <h1 class="form-title">Hisob yaratish ✨</h1>
+    <p class="form-subtitle">Bir daqiqada ro'yxatdan o'ting</p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label" for="id_username">Foydalanuvchi nomi</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_email">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <ul class="errorlist">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password1">Parol</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <ul class="errorlist">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password2">Parolni tasdiqlang</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <ul class="errorlist">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      {% if form.non_field_errors %}
+        <ul class="errorlist">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+        Ro'yxatdan o'tish →
+      </button>
+    </form>
+
+    <div class="divider">yoki</div>
+
+    <div class="form-link">
+      Hisob bormi? <a href="{% url 'login' %}">Kirish</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Kirish — InstaClone{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="form-card">
+
+    <div style="text-align:center; margin-bottom:24px;">
+      <span class="logo" style="font-size:2rem;">InstaClone</span>
+    </div>
+
+    <h1 class="form-title">Xush kelibsiz 👋</h1>
+    <p class="form-subtitle">Hisobingizga kiring</p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label class="form-label" for="id_username">Foydalanuvchi nomi</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <ul class="errorlist">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="id_password">Parol</label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <ul class="errorlist">{% for e in form.password.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="margin-top:8px;">
+        Kirish →
+      </button>
+    </form>
+
+    <div class="divider">yoki</div>
+
+    <div class="form-link">
+      Hisob yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
